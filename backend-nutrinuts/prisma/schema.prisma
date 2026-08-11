@@ -1,0 +1,137 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+   binaryTargets = ["native", "windows"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  CREATED
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id          String   @id @default(uuid())
+  clerkUserId String   @unique
+  email       String?
+  username    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+model Review {
+  id         String   @id @default(uuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  userId     String   // Clerk user ID — no separate User table needed if you're using Clerk
+  userName   String   // snapshot of the reviewer's name at time of posting
+  rating     Int      // 1 to 5
+  comment    String?
+  createdAt  DateTime @default(now())
+}
+
+model Product {
+  id            String   @id @default(uuid())
+  name          String
+  category      String
+  description   String
+  image         String
+  purchasePrice Float
+  sellingPrice  Float
+  originalPrice Float?
+  purchaseDate  DateTime
+  stock         Int      @default(0)
+  benefits      String[]
+  isNew         Boolean  @default(false)
+  isSale        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  reviews       Review[]
+}
+
+model Order {
+  id     String @id @default(uuid())
+  userId String
+
+  // shipping address
+  firstName String
+  lastName  String
+  email     String
+  phone     String
+  address   String
+  city      String
+  state     String
+  zip       String
+
+  // pricing
+  subtotal Float
+  tax      Float
+  total    Float
+
+  // status
+  status OrderStatus @default(PENDING)
+
+  // Stripe fields
+  stripePaymentIntentId String?   // set when order created
+  stripePaymentId       String?   // set after payment succeeds
+  paidAt                DateTime? // set after payment confirmed
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  items    OrderItem[]
+  payments Payment[]
+}
+
+model OrderItem {
+  id      String @id @default(uuid())
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  productId   String
+  productName String  // snapshot at time of order
+  weight      String  // 250g / 500g / 1kg
+  price       Float   // price at time of order
+  quantity    Int
+  image       String  // snapshot at time of order
+}
+
+model Payment {
+  id      String @id @default(uuid())
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  stripePaymentIntentId String
+  stripePaymentId       String?
+  amount                Float
+  currency              String        @default("INR")
+  status                PaymentStatus @default(CREATED)
+
+  failureReason String?   // why it failed
+  refundId      String?   // Stripe refund ID
+  refundAmount  Float?
+
+  succeededAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
