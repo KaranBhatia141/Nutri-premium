@@ -5,7 +5,9 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.enableCors({
     origin: ['http://localhost:3000',
-             'http://localhost:3001'
+             'http://localhost:3001',
+             'https://nutri-premium-kohl.vercel.app',
+             'https://nutri-premium-admin-sigma.vercel.app'
     ],
     credentials: true,
 
