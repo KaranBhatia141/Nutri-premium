@@ -69,9 +69,8 @@ export function CartDrawer({ isOpen, onClose, cartCount, setCartCount }: CartDra
 
       {/* Drawer */}
       <div
-        className={`fixed right-0 top-0 h-full w-full max-w-md bg-background border-l border-border shadow-xl z-50 transform transition-transform duration-300 ease-in-out ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
+        className={`fixed right-0 top-0 h-full w-full max-w-md bg-background border-l border-border shadow-xl z-50 transform transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
       >
         <div className="flex flex-col h-full">
           {/* Header */}
@@ -151,7 +150,7 @@ export function CartDrawer({ isOpen, onClose, cartCount, setCartCount }: CartDra
                 </div>
                 <div className="flex justify-between text-foreground font-semibold text-base pt-2 border-t border-border">
                   <span>Total</span>
-                  <span className="text-primary">${total.toFixed(2)}</span>
+                  <span className="text-primary">₹{total.toFixed(2)}</span>
                 </div>
               </div>
               <Link href="/checkout" className="block w-full" onClick={onClose}>
