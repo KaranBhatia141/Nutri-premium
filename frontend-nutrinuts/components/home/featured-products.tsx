@@ -12,9 +12,9 @@ export function FeaturedProducts({ products, onAddToCart }: FeaturedProductsProp
   return (
     <section className="py-16 md:py-24 bg-secondary/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center mb-12">
+        <div className="flex flex-wrap justify-between items-center gap-3 mb-8 sm:mb-12">
           <div>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground">Featured Products</h2>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">Featured Products</h2>
             <p className="text-muted-foreground mt-2">Bestsellers from our premium collection</p>
           </div>
           <Link href="/products">
@@ -23,15 +23,15 @@ export function FeaturedProducts({ products, onAddToCart }: FeaturedProductsProp
         </div>
 
         {products.length > 0 ? (
-          <div className="grid md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
             {products.map(product => (
               <ProductCard key={product.id} product={product} onAddToCart={onAddToCart} />
             ))}
           </div>
         ) : (
-          <div className="grid md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
             {[...Array(4)].map((_, i) => (
-              <div key={i} className="h-72 rounded-xl bg-muted animate-pulse" />
+              <div key={i} className="h-56 sm:h-72 rounded-xl bg-muted animate-pulse" />
             ))}
           </div>
         )}

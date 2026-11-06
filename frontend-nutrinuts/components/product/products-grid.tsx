@@ -9,9 +9,9 @@ interface ProductsGridProps {
 
 export function ProductsGrid({ products, loading, onAddToCart }: ProductsGridProps) {
   if (loading) return (
-    <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+    <div className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6">
       {[...Array(6)].map((_, i) => (
-        <div key={i} className="h-72 rounded-xl bg-muted animate-pulse" />
+        <div key={i} className="h-56 sm:h-72 rounded-xl bg-muted animate-pulse" />
       ))}
     </div>
   )
@@ -24,7 +24,7 @@ export function ProductsGrid({ products, loading, onAddToCart }: ProductsGridPro
   )
 
   return (
-    <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+    <div className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6">
       {products.map(product => (
         <ProductCard key={product.id} product={product} onAddToCart={onAddToCart} />
       ))}
