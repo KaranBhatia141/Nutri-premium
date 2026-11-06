@@ -38,11 +38,11 @@ useEffect(() => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+            <Link href="/" className="flex items-center gap-2 flex-shrink-0">
+              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
                 <span className="text-primary-foreground font-bold text-sm">N</span>
               </div>
-              <span className="font-serif text-xl font-bold text-foreground hidden sm:inline">
+              <span className="font-serif text-base sm:text-xl font-bold text-foreground whitespace-nowrap">
                 Nutri Premium
               </span>
             </Link>
@@ -61,17 +61,17 @@ useEffect(() => {
             </div>
 
             {/* Right Section */}
-            <div className="flex items-center gap-4">
-              <button className="p-2 hover:bg-muted rounded-lg transition-colors">
-                <Search size={20} className="text-foreground" />
-              </button>
+            <div className="flex items-center gap-1 sm:gap-4">
+              <Link href="/products" className="p-1.5 sm:p-2 hover:bg-muted rounded-lg transition-colors">
+                <Search size={18} className="text-foreground sm:w-5 sm:h-5" />
+              </Link>
               <button
                 onClick={() => setIsCartOpen(true)}
-                className="p-2 hover:bg-muted rounded-lg transition-colors relative"
+                className="p-1.5 sm:p-2 hover:bg-muted rounded-lg transition-colors relative"
               >
-                <ShoppingCart size={20} className="text-foreground" />
+                <ShoppingCart size={18} className="text-foreground sm:w-5 sm:h-5" />
                 {cartCount > 0 && (
-                  <span className="absolute top-1 right-1 bg-primary text-primary-foreground text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                  <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-[10px] sm:text-xs rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center font-bold">
                     {cartCount > 99 ? '99+' : cartCount}
                   </span>
                 )}
@@ -80,7 +80,7 @@ useEffect(() => {
               {/* Auth    */}
               <Show when="signed-out">
                 <SignInButton mode="redirect"> 
-                  <Button variant="outline" size="sm">Login</Button>
+                  <Button variant="outline" size="sm" className="h-8 text-xs sm:text-sm px-2.5 sm:px-3">Login</Button>
                 </SignInButton>
               </Show>
 
@@ -91,7 +91,7 @@ useEffect(() => {
               {/* Mobile Menu Button */}
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden p-2 hover:bg-muted rounded-lg transition-colors"
+                className="md:hidden p-1.5 sm:p-2 hover:bg-muted rounded-lg transition-colors"
               >
                 {isMenuOpen ? (
                   <X size={20} className="text-foreground" />

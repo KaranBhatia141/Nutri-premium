@@ -16,10 +16,10 @@ export function CategoriesSection() {
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">Explore Our Collections</h2>
           <p className="text-muted-foreground">Discover what works best for your lifestyle</p>
         </div>
-        <div className="grid md:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
           {categories.map((category, i) => (
             <Link key={i} href={`/products?category=${category.name.toLowerCase()}`}>
-              <div className={`${category.color} h-40 rounded-xl flex items-center justify-center cursor-pointer hover:shadow-lg transition-all`}>
+              <div className={`${category.color} h-28 sm:h-36 md:h-40 rounded-xl flex items-center justify-center cursor-pointer hover:shadow-lg transition-all`}>
                 <h3 className="text-white font-semibold text-lg">{category.name}</h3>
               </div>
             </Link>
