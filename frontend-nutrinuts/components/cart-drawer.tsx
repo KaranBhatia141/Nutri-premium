@@ -69,9 +69,8 @@ export function CartDrawer({ isOpen, onClose, cartCount, setCartCount }: CartDra
 
       {/* Drawer — full-screen on mobile, capped at md on larger screens */}
       <div
-        className={`fixed right-0 top-0 h-full w-full sm:max-w-md bg-background border-l border-border shadow-xl z-50 transform transition-transform duration-300 ease-in-out ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
+        className={`fixed right-0 top-0 h-full w-full max-w-md bg-background border-l border-border shadow-xl z-50 transform transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
       >
         <div className="flex flex-col h-full">
           {/* Header */}
