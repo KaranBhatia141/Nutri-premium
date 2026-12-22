@@ -5,6 +5,7 @@ export const categories = [
   { id: 'walnuts', name: 'Walnuts' },
   { id: 'mixes', name: 'Mixes' },
   { id: 'snacks', name: 'Snacks' },
+  { id: 'gift-hampers', name: 'Gift Hampers' },
 ]
 
 export const priceRanges = [

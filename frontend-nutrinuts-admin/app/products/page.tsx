@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { DataTable } from '@/components/data-table'
 import { api } from '@/lib/axios'
 import { Product } from '@/lib/types/products'
+import { formatCategoryLabel } from '@/lib/constants/categories'
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([])
@@ -74,7 +75,21 @@ export default function ProductsPage() {
               ),
             },
             { key: 'name', header: 'Name' },
-            { key: 'category', header: 'Category' },
+            {
+              key: 'category',
+              header: 'Category',
+              render: (value: string) => (
+                <span
+                  className={`px-2 py-1 rounded-full text-xs font-medium ${
+                    value === 'gift-hampers'
+                      ? 'bg-purple-100 text-purple-700'
+                      : 'bg-muted text-foreground'
+                  }`}
+                >
+                  {formatCategoryLabel(value)}
+                </span>
+              ),
+            },
             {
               key: 'purchasePrice',
               header: 'Purchase price',

@@ -55,6 +55,12 @@ useEffect(() => {
               <Link href="/products" className="text-foreground hover:text-primary transition-colors">
                 Products
               </Link>
+              <Link href="/products/gift-hampers" className="relative text-foreground hover:text-primary transition-colors font-medium">
+                Gift Hampers
+                <span className="absolute -top-2.5 -right-5 bg-primary text-primary-foreground text-[10px] px-1.5 py-0.2 rounded-full font-bold">
+                  New
+                </span>
+              </Link>
               <Link href="/about" className="text-foreground hover:text-primary transition-colors">
                 About
               </Link>
@@ -119,6 +125,16 @@ useEffect(() => {
                   onClick={() => setIsMenuOpen(false)}
                 >
                   Products
+                </Link>
+                <Link
+                  href="/products/gift-hampers"
+                  className="px-4 py-2 text-foreground hover:bg-muted rounded-lg transition-colors font-medium flex items-center justify-between"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <span>Gift Hampers</span>
+                  <span className="bg-primary text-primary-foreground text-[10px] px-2 py-0.5 rounded-full font-bold">
+                    New
+                  </span>
                 </Link>
                 <Link
                   href="/about"

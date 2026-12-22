@@ -10,30 +10,55 @@ export function useProductDetail(productId: string) {
 
   useEffect(() => {
     async function load() {
-      const [p, all] = await Promise.all([
-        getProductById(productId),
-        getAllProducts(),
-      ])
-      setProduct(p)
-      setRelatedProducts(
-        all.filter(x => x.category === p?.category && x.id !== productId).slice(0, 4)
-      )
-      setLoading(false)
+      try {
+        const [p, all] = await Promise.all([
+          getProductById(productId),
+          getAllProducts(),
+        ])
+
+        setProduct(p)
+        setRelatedProducts(
+          all.filter(x => x.category === p?.category && x.id !== productId).slice(0, 4)
+        )
+      } catch (err) {
+        console.error(err)
+        setProduct(null)
+        setRelatedProducts([])
+      } finally {
+        setLoading(false)
+      }
     }
     load()
   }, [productId])
 
-  const variants = product ? getProductVariants(product.price, product.originalPrice) : []
+  const isHamper = product?.category === 'gift-hampers' || product?.id?.startsWith('hamper-')
+
+  const variants: ProductVariant[] = product
+    ? isHamper
+      ? [
+          {
+            weight: 'Standard Box',
+            label: 'Gift Hamper Box',
+            price: product.price,
+            originalPrice: product.originalPrice,
+          },
+        ]
+      : getProductVariants(product.price, product.originalPrice)
+    : []
 
   useEffect(() => {
-    if (variants.length > 0 && !selectedVariant) {
-      setSelectedVariant(variants[2]) // default to 1kg
+    if (variants.length > 0) {
+      if (isHamper) {
+        setSelectedVariant(variants[0])
+      } else if (!selectedVariant) {
+        setSelectedVariant(variants[2] || variants[0])
+      }
     }
-  }, [product])
+  }, [product, isHamper])
 
   const discount = selectedVariant?.originalPrice
     ? Math.round(((selectedVariant.originalPrice - selectedVariant.price) / selectedVariant.originalPrice) * 100)
     : 0
 
-  return { product, relatedProducts, loading, variants, selectedVariant, setSelectedVariant, discount }
+  return { product, relatedProducts, loading, variants, selectedVariant, setSelectedVariant, discount, isHamper }
 }

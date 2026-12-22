@@ -25,8 +25,11 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
     : 0
 
+  const isHamper = product.category === 'gift-hampers' || product.id?.startsWith('hamper-')
+  const productHref = isHamper ? `/products/gift-hampers/${product.id}` : `/products/${product.id}`
+
   return (
-    <Link href={`/products/${product.id}`}>
+    <Link href={productHref}>
       <div className="group cursor-pointer h-full">
         <div className="relative mb-4 overflow-hidden rounded-xl bg-muted aspect-square">
           <img
