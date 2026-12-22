@@ -9,7 +9,7 @@ import { FormField } from '@/components/common/form-feild'
 import { FormError } from '@/components/common/form-error'
 import { ImageUpload } from '@/components/common/image-upload'
 import { ProductForm, initialForm } from '@/lib/types/products'
-import { CATEGORIES } from '@/lib/constants/categories'
+import { CATEGORIES, formatCategoryLabel } from '@/lib/constants/categories'
 import { api } from '@/lib/axios'
 import { uploadToCloudinary } from '@/lib/cloudinary'
 import { validateProductForm } from '@/lib/validations/product'
@@ -108,7 +108,7 @@ function removeBenefit(index: number) {
           <select name="category" value={form.category} onChange={handleChange} className={inputClass}>
             <option value="">Select a category</option>
             {CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>{cat.charAt(0).toUpperCase() + cat.slice(1)}</option>
+              <option key={cat} value={cat}>{formatCategoryLabel(cat)}</option>
             ))}
           </select>
         </FormField>

@@ -9,14 +9,15 @@ import { ProductImage } from '@/components/product/product-image'
 import { SizeSelector } from '@/components/product/size-selector'
 import { ProductActions } from '@/components/product/product-actions'
 import { ProductFeatures } from '@/components/product/product-features'
+import { HamperFeatures } from '@/components/hampers/hamper-features'
 import { ReviewList } from '@/components/product/review-list'
-import { Star } from 'lucide-react'
+import { Star, Gift } from 'lucide-react'
 import Link from 'next/link'
 import { useProductDetail } from '@/lib/hooks/use-product-detail'
 import { useCart } from '@/lib/hooks/use-cart'
 
 export default function ProductDetailPage() {
-  const { product, relatedProducts, loading, variants, selectedVariant, setSelectedVariant, discount } = useProductDetail(useParams().id as string)
+  const { product, relatedProducts, loading, variants, selectedVariant, setSelectedVariant, discount, isHamper } = useProductDetail(useParams().id as string)
   const { addToCart, addSimpleToCart, isAddedToCart } = useCart()
   const [quantity, setQuantity] = useState(1)
   const [isFavorited, setIsFavorited] = useState(false)
@@ -48,12 +49,21 @@ export default function ProductDetailPage() {
 
       <div className="bg-secondary/30 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex gap-2 text-sm">
+          <div className="flex gap-2 text-sm items-center">
             <Link href="/" className="text-primary hover:underline">Home</Link>
             <span className="text-muted-foreground">/</span>
-            <Link href="/products" className="text-primary hover:underline">Products</Link>
-            <span className="text-muted-foreground">/</span>
-            <span className="text-foreground">{product.name}</span>
+            {isHamper ? (
+              <>
+                <Link href="/products/gift-hampers" className="text-primary hover:underline">Gift Hampers</Link>
+                <span className="text-muted-foreground">/</span>
+              </>
+            ) : (
+              <>
+                <Link href="/products" className="text-primary hover:underline">Products</Link>
+                <span className="text-muted-foreground">/</span>
+              </>
+            )}
+            <span className="text-foreground truncate max-w-xs sm:max-w-md">{product.name}</span>
           </div>
         </div>
       </div>
@@ -86,15 +96,30 @@ export default function ProductDetailPage() {
             <h1 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">{product.name}</h1>
 
             <div className="flex items-baseline gap-3 mb-6">
-              <span className="text-3xl font-bold text-primary">₹{(selectedVariant?.price ?? product.price).toFixed(2)}</span>
-              {selectedVariant?.originalPrice && (
-                <span className="text-lg text-muted-foreground line-through">₹{selectedVariant.originalPrice.toFixed(2)}</span>
+              <span className="text-3xl font-bold text-primary">
+                ₹{((selectedVariant?.price ?? product.price) ?? 0).toFixed(2)}
+              </span>
+              {selectedVariant?.originalPrice != null && (
+                <span className="text-lg text-muted-foreground line-through">
+                  ₹{Number(selectedVariant.originalPrice).toFixed(2)}
+                </span>
               )}
             </div>
 
             <p className="text-muted-foreground mb-8 leading-relaxed">{product.description}</p>
 
-            <SizeSelector variants={variants} selectedVariant={selectedVariant} onSelect={setSelectedVariant} />
+            {isHamper ? (
+              <div className="mb-8 p-4 rounded-xl border border-primary/20 bg-primary/5">
+                <div className="flex items-center gap-2 text-primary font-semibold text-sm mb-1">
+                  <Gift size={16} /> Ready-to-Gift Packaging Included
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Delivered in an elegant gift box with ribbon seal and an optional custom handwritten greeting card.
+                </p>
+              </div>
+            ) : (
+              <SizeSelector variants={variants} selectedVariant={selectedVariant} onSelect={setSelectedVariant} />
+            )}
 
             {product.benefits.length > 0 && (
               <div className="mb-8">
@@ -119,7 +144,7 @@ export default function ProductDetailPage() {
               onFavorite={() => setIsFavorited(!isFavorited)}
             />
 
-            <ProductFeatures />
+            {isHamper ? <HamperFeatures /> : <ProductFeatures />}
           </div>
         </div>
 
