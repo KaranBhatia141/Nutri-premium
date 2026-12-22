@@ -129,25 +129,28 @@ function CheckoutForm() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <div className="grid lg:grid-cols-2 gap-12">
+      {/* Stack on mobile, side-by-side on lg */}
+      <div className="grid gap-6 lg:grid-cols-2 lg:gap-12">
 
-        {/* Left */}
-        <div className="flex flex-col gap-8">
+        {/* Left — Shipping + Payment */}
+        <div className="flex flex-col gap-6 sm:gap-8">
 
           {/* Shipping */}
-          <div className="bg-card border border-border rounded-2xl p-6">
-            <h2 className="font-serif text-xl font-bold text-foreground mb-6">
+          <div className="bg-card border border-border rounded-2xl p-4 sm:p-6">
+            <h2 className="font-serif text-lg sm:text-xl font-bold text-foreground mb-4 sm:mb-6">
               Shipping Address
             </h2>
-            <div className="flex flex-col gap-4">
-              <div className="grid grid-cols-2 gap-4">
+            <div className="flex flex-col gap-3 sm:gap-4">
+              {/* First + Last name — stack on mobile */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <input required name="firstName" value={formData.firstName} onChange={handleChange} placeholder="First Name" className={inputClass} />
                 <input required name="lastName" value={formData.lastName} onChange={handleChange} placeholder="Last Name" className={inputClass} />
               </div>
               <input required name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Email Address" className={inputClass} />
               <input required name="phone" value={formData.phone} onChange={handleChange} placeholder="Phone Number" className={inputClass} />
               <input required name="address" value={formData.address} onChange={handleChange} placeholder="Street Address" className={inputClass} />
-              <div className="grid grid-cols-3 gap-4">
+              {/* City/State/ZIP — stack on mobile, 3-col on sm+ */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                 <input required name="city" value={formData.city} onChange={handleChange} placeholder="City" className={inputClass} />
                 <input required name="state" value={formData.state} onChange={handleChange} placeholder="State" className={inputClass} />
                 <input required name="zip" value={formData.zip} onChange={handleChange} placeholder="ZIP Code" className={inputClass} />
@@ -156,7 +159,7 @@ function CheckoutForm() {
           </div>
 
           {/* Payment */}
-          <div className="bg-card border border-border rounded-2xl p-6">
+          <div className="bg-card border border-border rounded-2xl p-4 sm:p-6">
             <h2 className="font-serif text-xl font-bold text-foreground mb-6 flex items-center gap-2">
               <Lock size={18} />
               Payment Method
@@ -181,9 +184,9 @@ function CheckoutForm() {
           </div>
         </div>
 
-        {/* Right — Order Summary */}
-        <div>
-          <div className="bg-card border border-border rounded-2xl p-6 sticky top-24">
+        {/* Right — Order Summary (shows first on mobile via order-first) */}
+        <div className="order-first lg:order-last">
+          <div className="bg-card border border-border rounded-2xl p-4 sm:p-6 lg:sticky lg:top-24">
             <h2 className="font-serif text-xl font-bold text-foreground mb-6">
               Order Summary
             </h2>
@@ -268,8 +271,8 @@ export default function CheckoutPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className="font-serif text-3xl font-bold text-foreground mb-8">Checkout</h1>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-foreground mb-4 sm:mb-8">Checkout</h1>
         <Elements stripe={stripePromise}>
           <CheckoutForm />
         </Elements>
