@@ -27,6 +27,11 @@ export function CategoriesSection() {
                   </span>
                 )}
                 <h3 className="text-white font-semibold text-base md:text-lg">{category.name}</h3>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+          {categories.map((category, i) => (
+            <Link key={i} href={`/products?category=${category.name.toLowerCase()}`}>
+              <div className={`${category.color} h-28 sm:h-36 md:h-40 rounded-xl flex items-center justify-center cursor-pointer hover:shadow-lg transition-all`}>
+                <h3 className="text-white font-semibold text-lg">{category.name}</h3>
               </div>
             </Link>
           ))}

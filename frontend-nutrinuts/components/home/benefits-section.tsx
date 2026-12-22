@@ -17,7 +17,7 @@ export function BenefitsSection() {
             We&apos;re committed to bringing you the highest quality nuts with authentic sourcing and sustainable practices.
           </p>
         </div>
-        <div className="grid md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           {benefits.map((benefit, i) => (
             <div key={i} className="p-6 rounded-xl bg-card border border-border hover:border-primary transition-colors">
               <benefit.icon size={32} className="text-primary mb-4" />

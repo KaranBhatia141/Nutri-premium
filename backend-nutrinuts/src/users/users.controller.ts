@@ -1,6 +1,6 @@
 import { Controller, Get, Req, UseGuards } from '@nestjs/common';
 import type { Request } from 'express';
-import { ClerkAuthGuard } from 'src/auth/clerk-auth/clerk-auth.guard';
+import { ClerkAuthGuard } from '../auth/clerk-auth/clerk-auth.guard';
 import { UsersService } from './users.service';
 
 
