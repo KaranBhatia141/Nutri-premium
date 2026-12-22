@@ -17,10 +17,10 @@ export function CategoriesSection() {
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">Explore Our Collections</h2>
           <p className="text-muted-foreground">Discover what works best for your lifestyle</p>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
           {categories.map((category, i) => (
             <Link key={i} href={category.href}>
-              <div className={`${category.color} h-40 rounded-xl flex flex-col items-center justify-center p-3 text-center cursor-pointer hover:shadow-lg hover:scale-105 transition-all relative overflow-hidden`}>
+              <div className={`${category.color} h-28 sm:h-36 md:h-40 rounded-xl flex flex-col items-center justify-center p-3 text-center cursor-pointer hover:shadow-lg hover:scale-105 transition-all relative overflow-hidden`}>
                 {category.isSpecial && (
                   <span className="absolute top-2 right-2 bg-white text-purple-700 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-sm">
                     Popular
