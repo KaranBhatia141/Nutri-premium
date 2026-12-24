@@ -10,6 +10,7 @@ async function bootstrap() {
       'http://localhost:3001',
       'https://nutri-premium-kohl.vercel.app',
       'https://nutri-premium-admin-sigma.vercel.app',
+      /^https:\/\/nutri-premium.*\.vercel\.app$/,
     ],
     credentials: true,
   });
